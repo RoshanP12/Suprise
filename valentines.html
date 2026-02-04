@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentines 💖</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    text-align:center;
+    background-image:url("US.jpg");
+    background-size:cover; /* FULL SCREEN AGAIN */
+    background-position:center;
+    background-repeat:no-repeat;
+    height:100vh;
+}
+
+h1{
+    margin-top:50px;
+    font-size:32px;
+    color:white;
+    text-shadow:2px 2px 5px black;
+}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    margin:10px;
+    cursor:pointer;
+}
+
+#gif{
+    margin-top:20px;
+    width:420px; /* bigger gif stays */
+}
+
+.heart{
+    position:absolute;
+    font-size:24px;
+    animation:floatUp 2s linear forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-200px);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentines YASHODA? 💖</h1>
+
+<button id="yesBtn">YES ❤️</button>
+<button id="noBtn">NO 😡</button>
+
+<br>
+
+<img id="gif" src="">
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<script>
+
+let yesBtn=document.getElementById("yesBtn");
+let noBtn=document.getElementById("noBtn");
+let gif=document.getElementById("gif");
+let music=document.getElementById("music");
+
+let yesSize=18;
+
+let angryGif="angrycat.gif";
+let kissGif="catkiss.gif";
+
+// HEARTS
+function spawnHearts(){
+    for(let i=0;i<10;i++){
+        let heart=document.createElement("div");
+        heart.innerHTML="💖";
+        heart.className="heart";
+        heart.style.left=Math.random()*window.innerWidth+"px";
+        heart.style.top=Math.random()*window.innerHeight+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),2000);
+    }
+}
+
+// YES CLICK
+yesBtn.onclick=function(){
+    gif.src=kissGif;
+    music.play();
+    spawnHearts();
+}
+
+// NO CLICK
+noBtn.onclick=function(){
+
+    gif.src=angryGif;
+
+    yesSize+=12; /* keeps growing forever */
+    yesBtn.style.fontSize=yesSize+"px";
+}
+
+</script>
+
+</body>
+</html>
+ 
